@@ -3721,6 +3721,30 @@ REMOTE_MOES_SWITCH_TS0044:
   - https://github.com/romasku/tuya-zigbee-switch/issues/342
   - https://github.com/romasku/tuya-zigbee-switch/issues/488
   store: https://moeshouse.com/products/zigbee-wireless-scene-switch-battery-powered?variant=43700045283643
+REMOTE_MOES_ZTB_EU2:
+  human_name: Moes 2-gang wireless scene switch (ZS3L)
+  category: remote
+  power: CR2032
+  neutral: without
+  output: nothing
+  device_type: end_device
+  stock_model_name: TS0042
+  stock_manufacturer_name: _TZ3000_ztbeu2
+  stock_converter_manufacturer: Moes
+  stock_converter_model: ZT-B-EU2
+  override_z2m_device: null
+  tuya_module: ZS3L
+  mcu_family: Silabs
+  mcu: EFR32MG21
+  config_str: ";MOES-ZTB-EU2;SA0u;ID0i;SA3u;IC0i;M;"
+  alt_config_str: null
+  old_manufacturer_names: null
+  old_zb_models: null
+  stock_manufacturer_id: 4417
+  stock_image_type: 54179
+  firmware_image_type: 43999
+  build: yes
+  status: fully_supported
 REMOTE_TUYA_BUTTON_TS0041:
   human_name: Tuya button 🅰
   category: remote
