@@ -3735,7 +3735,7 @@ REMOTE_MOES_ZTB_EU2:
   override_z2m_device: null
   tuya_module: ZS3L
   mcu_family: Silabs
-  mcu: EFR32MG21
+  mcu: EFR32MG21A020F768IM32
   config_str: ";MOES-ZTB-EU2;SA0u;ID0i;SA3u;IC0i;M;"
   alt_config_str: null
   old_manufacturer_names: null
