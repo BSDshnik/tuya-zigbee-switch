@@ -306,7 +306,7 @@ hal_zigbee_status_t hal_zigbee_send_cmd_to_bindings(const hal_zigbee_cmd *cmd) {
 
     sl_zigbee_aps_frame_t *apsFrame = sl_zigbee_af_get_command_aps_frame();
     if (apsFrame != NULL) {
-        apsFrame->options |= (SL_ZIGBEE_APS_OPTION_ENCRYPTION | SL_ZIGBEE_APS_OPTION_RETRY);
+        apsFrame->options |= SL_ZIGBEE_APS_OPTION_ENCRYPTION;
     }
 
     sl_zigbee_af_set_command_endpoints(cmd->endpoint, 1);
@@ -343,7 +343,7 @@ hal_zigbee_send_report_attr(uint8_t endpoint, uint16_t cluster_id,
     // Обязательно включаем APS-шифрование и повторную доставку для Zigbee 3.0 (Яндекс Станция)
     sl_zigbee_aps_frame_t *apsFrame = sl_zigbee_af_get_command_aps_frame();
     if (apsFrame != NULL) {
-        apsFrame->options |= (SL_ZIGBEE_APS_OPTION_ENCRYPTION | SL_ZIGBEE_APS_OPTION_RETRY);
+        apsFrame->options |= (SL_ZIGBEE_APS_OPTION_ENCRYPTION);
     }
 
     // Отправка напрямую на координатор (0x0000, endpoint 1) без перезатирания apsFrame!
