@@ -335,18 +335,21 @@ hal_zigbee_send_report_attr(uint8_t endpoint, uint16_t cluster_id,
     if (st != SL_STATUS_OK)
         return HAL_ZIGBEE_ERR_SEND_FAILED;
 
-    // 1. Отправка напрямую координатору (Яндекс Станции, адрес 0x0000, endpoint 1)
+    // Обязательно включаем APS-шифрование и повторную доставку для Zigbee 3.0 (Яндекс Станция)
+    sl_zigbee_aps_frame_t *apsFrame = sl_zigbee_af_get_command_aps_frame();
+    if (apsFrame != NULL) {
+        apsFrame->options |= (SL_ZIGBEE_APS_OPTION_ENCRYPTION | SL_ZIGBEE_APS_OPTION_RETRY);
+    }
+
+    // Отправка напрямую на координатор (0x0000, endpoint 1) без перезатирания apsFrame!
     sl_zigbee_af_set_command_endpoints(endpoint, 1);
     sl_status_t st_coord =
         sl_zigbee_af_send_command_unicast(SL_ZIGBEE_OUTGOING_DIRECT, 0x0000);
 
-    // 2. Штатная отправка по привязкам (если есть)
-    sl_zigbee_af_set_command_endpoints(endpoint, endpoint);
-    st = sl_zigbee_af_send_command_unicast_to_bindings();
-
-    return (st == SL_STATUS_OK || st_coord == SL_STATUS_OK)
+    return (st_coord == SL_STATUS_OK)
            ? HAL_ZIGBEE_OK : HAL_ZIGBEE_ERR_SEND_FAILED;
 }
+
 
 hal_zigbee_status_t hal_zigbee_send_announce(void) {
     if (sl_zigbee_send_device_announcement() != SL_STATUS_OK) {
