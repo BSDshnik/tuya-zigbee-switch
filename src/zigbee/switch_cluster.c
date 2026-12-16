@@ -408,7 +408,8 @@ void switch_cluster_on_button_release(zigbee_switch_cluster *cluster) {
         // This is end of long press, send zcl_level stop
         switch_cluster_level_stop(cluster);
     }
-
+// Убираем сброс в 0 при отпускании кнопки, чтобы Яндекс Станция видела само нажатие (1 или 2)!
+    /*
     cluster->multistate_state = MULTISTATE_NOT_PRESSED;
     hal_zigbee_notify_attribute_changed(cluster->endpoint,
                                         ZCL_CLUSTER_MULTISTATE_INPUT_BASIC,
@@ -419,6 +420,7 @@ void switch_cluster_on_button_release(zigbee_switch_cluster *cluster) {
                                 ZCL_DATA_TYPE_UINT16,
                                 &cluster->multistate_state,
                                 sizeof(cluster->multistate_state));
+	 */
 }
 
 void switch_cluster_on_button_long_press(zigbee_switch_cluster *cluster) {
