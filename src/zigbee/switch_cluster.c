@@ -370,11 +370,13 @@ void switch_cluster_on_button_press(zigbee_switch_cluster *cluster) {
                                         ZCL_CLUSTER_MULTISTATE_INPUT_BASIC,
                                         ZCL_ATTR_MULTISTATE_INPUT_PRESENT_VALUE);
 	hal_zigbee_send_report_attr(cluster->endpoint,
-                                ZCL_CLUSTER_MULTISTATE_INPUT_BASIC,
-                                ZCL_ATTR_MULTISTATE_INPUT_PRESENT_VALUE,
-                                ZCL_DATA_TYPE_UINT16,
-                                &cluster->multistate_state,
-                                sizeof(cluster->multistate_state));
+										ZCL_CLUSTER_MULTISTATE_INPUT_BASIC,
+										ZCL_ATTR_MULTISTATE_INPUT_PRESENT_VALUE,
+										ZCL_DATA_TYPE_UINT16,
+										&cluster->multistate_state,
+										sizeof(cluster->multistate_state));
+	hal_zigbee_cmd c_press = build_onoff_cmd(cluster->endpoint, ZCL_CMD_ONOFF_OFF);
+	hal_zigbee_send_cmd_to_bindings(&c_press);
 }
 
 void switch_cluster_on_button_release(zigbee_switch_cluster *cluster) {
@@ -451,6 +453,8 @@ void switch_cluster_on_button_long_press(zigbee_switch_cluster *cluster) {
                                 ZCL_DATA_TYPE_UINT16,
                                 &cluster->multistate_state,
                                 sizeof(cluster->multistate_state));
+	hal_zigbee_cmd c_long = build_onoff_cmd(cluster->endpoint, ZCL_CMD_ONOFF_TOGGLE);
+	hal_zigbee_send_cmd_to_bindings(&c_long);
 }
 
 void synchronize_multistate_state(zigbee_switch_cluster *cluster) {
