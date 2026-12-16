@@ -377,7 +377,7 @@ void switch_cluster_on_button_press(zigbee_switch_cluster *cluster) {
 										&cluster->multistate_state,
 										sizeof(cluster->multistate_state));
 	*/
-	hal_zigbee_cmd c_press = build_onoff_cmd(cluster->endpoint, ZCL_CMD_ONOFF_OFF);
+	hal_zigbee_cmd c_press = build_tuya_button_cmd(cluster->endpoint, 0x00);
 	hal_zigbee_send_cmd_to_bindings(&c_press);
 }
 
@@ -457,7 +457,7 @@ void switch_cluster_on_button_long_press(zigbee_switch_cluster *cluster) {
                                 &cluster->multistate_state,
                                 sizeof(cluster->multistate_state));
 	*/
-	hal_zigbee_cmd c_long = build_onoff_cmd(cluster->endpoint, ZCL_CMD_ONOFF_TOGGLE);
+	hal_zigbee_cmd c_long = build_tuya_button_cmd(cluster->endpoint, 0x02);
 	hal_zigbee_send_cmd_to_bindings(&c_long);
 }
 
