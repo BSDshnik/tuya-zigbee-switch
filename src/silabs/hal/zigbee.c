@@ -335,9 +335,17 @@ hal_zigbee_send_report_attr(uint8_t endpoint, uint16_t cluster_id,
     if (st != SL_STATUS_OK)
         return HAL_ZIGBEE_ERR_SEND_FAILED;
 
+    // 1. Отправка напрямую координатору (Яндекс Станции, адрес 0x0000, endpoint 1)
+    sl_zigbee_af_set_command_endpoints(endpoint, 1);
+    sl_status_t st_coord =
+        sl_zigbee_af_send_command_unicast(SL_ZIGBEE_OUTGOING_DIRECT, 0x0000);
+
+    // 2. Штатная отправка по привязкам (если есть)
     sl_zigbee_af_set_command_endpoints(endpoint, endpoint);
     st = sl_zigbee_af_send_command_unicast_to_bindings();
-    return (st == SL_STATUS_OK) ? HAL_ZIGBEE_OK : HAL_ZIGBEE_ERR_SEND_FAILED;
+
+    return (st == SL_STATUS_OK || st_coord == SL_STATUS_OK)
+           ? HAL_ZIGBEE_OK : HAL_ZIGBEE_ERR_SEND_FAILED;
 }
 
 hal_zigbee_status_t hal_zigbee_send_announce(void) {
