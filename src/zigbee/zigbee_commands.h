@@ -80,4 +80,24 @@ static inline hal_zigbee_cmd build_window_covering_cmd(uint8_t endpoint,
     return c;
 }
 
+static inline hal_zigbee_cmd build_tuya_button_cmd(uint8_t endpoint,
+                                                   uint8_t press_type) {
+    static uint8_t payload[1];
+    payload[0] = press_type; // 0 = single, 1 = double, 2 = long
+
+    hal_zigbee_cmd c = {
+        .endpoint            = endpoint,
+        .profile_id          = ZCL_HA_PROFILE,
+        .cluster_id          = ZCL_CLUSTER_ON_OFF,
+        .command_id          = 0xFD,
+        .cluster_specific    = 1,
+        .direction           = HAL_ZIGBEE_DIR_CLIENT_TO_SERVER,
+        .disable_default_rsp = 1,
+        .manufacturer_code   = 0,
+        .payload             = payload,
+        .payload_len         = 1,
+    };
+    return c;
+}
+
 #endif
