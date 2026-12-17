@@ -277,7 +277,7 @@ class CustomWindowCoveringCluster(CustomCluster, WindowCovering):
 ``````````````````````````````````````````````````````````````````'''
 
 CONFIGS = [
-    ";MOES-ZTB-EU2;SA0u;ID0i;SA3u;IC0i;M;",
+    ";MOES-ZTB-EU2;SA0u;RB0;ID0i;SA3u;RB1;IC0i;M;",
 ]
 
 for config in CONFIGS:

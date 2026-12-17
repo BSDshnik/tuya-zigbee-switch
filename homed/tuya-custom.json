@@ -8,7 +8,9 @@
       "options": {
         "endpointName": {
           "1": "switch_left",
-          "2": "switch_right"
+          "2": "switch_right",
+          "3": "relay_left",
+          "4": "relay_right"
         }
       }
     },
@@ -36,6 +38,43 @@
         }
       },
       "endpointId": 1
+    },
+    {
+      "modelNames": [
+        "MOES-ZTB-EU2"
+      ],
+      "properties": [
+        "status",
+        "powerOnStatus"
+      ],
+      "actions": [
+        "status",
+        "powerOnStatus"
+      ],
+      "bindings": [
+        "status"
+      ],
+      "reportings": [
+        "status"
+      ],
+      "exposes": [
+        "switch",
+        "powerOnStatus"
+      ],
+      "options": {
+        "powerOnStatus": {
+          "enum": [
+            "off",
+            "on",
+            "toggle",
+            "previous"
+          ]
+        }
+      },
+      "endpointId": [
+        3,
+        4
+      ]
     },
     {
       "modelNames": [
@@ -144,7 +183,10 @@
         },
         "relayIndex": {
           "type": "select",
-          "enum": {}
+          "enum": {
+            "1": "relay_1",
+            "2": "relay_2"
+          }
         },
         "longPressDuration": {
           "type": "number",
