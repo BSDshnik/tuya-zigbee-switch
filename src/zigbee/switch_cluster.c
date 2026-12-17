@@ -369,19 +369,6 @@ void switch_cluster_on_button_press(zigbee_switch_cluster *cluster) {
     hal_zigbee_notify_attribute_changed(cluster->endpoint,
                                         ZCL_CLUSTER_MULTISTATE_INPUT_BASIC,
                                         ZCL_ATTR_MULTISTATE_INPUT_PRESENT_VALUE);
-	hal_zigbee_cmd c_press = build_onoff_cmd(cluster->endpoint, ZCL_CMD_ONOFF_TOGGLE);
-	hal_zigbee_send_cmd_to_bindings(&c_press);
-	/*
-	hal_zigbee_send_report_attr(cluster->endpoint,
-										ZCL_CLUSTER_MULTISTATE_INPUT_BASIC,
-										ZCL_ATTR_MULTISTATE_INPUT_PRESENT_VALUE,
-										ZCL_DATA_TYPE_UINT16,
-										&cluster->multistate_state,
-										sizeof(cluster->multistate_state));
-
-	hal_zigbee_cmd c_press = build_tuya_button_cmd(cluster->endpoint, 0x00);
-	hal_zigbee_send_cmd_to_bindings(&c_press);
-	*/
 }
 
 void switch_cluster_on_button_release(zigbee_switch_cluster *cluster) {
@@ -415,19 +402,11 @@ void switch_cluster_on_button_release(zigbee_switch_cluster *cluster) {
         // This is end of long press, send zcl_level stop
         switch_cluster_level_stop(cluster);
     }
-// Убираем сброс в 0 при отпускании кнопки, чтобы Яндекс Станция видела само нажатие (1 или 2)!
-    /*
+
     cluster->multistate_state = MULTISTATE_NOT_PRESSED;
     hal_zigbee_notify_attribute_changed(cluster->endpoint,
                                         ZCL_CLUSTER_MULTISTATE_INPUT_BASIC,
                                         ZCL_ATTR_MULTISTATE_INPUT_PRESENT_VALUE);
-	hal_zigbee_send_report_attr(cluster->endpoint,
-                                ZCL_CLUSTER_MULTISTATE_INPUT_BASIC,
-                                ZCL_ATTR_MULTISTATE_INPUT_PRESENT_VALUE,
-                                ZCL_DATA_TYPE_UINT16,
-                                &cluster->multistate_state,
-                                sizeof(cluster->multistate_state));
-	 */
 }
 
 void switch_cluster_on_button_long_press(zigbee_switch_cluster *cluster) {
@@ -452,19 +431,6 @@ void switch_cluster_on_button_long_press(zigbee_switch_cluster *cluster) {
     hal_zigbee_notify_attribute_changed(cluster->endpoint,
                                         ZCL_CLUSTER_MULTISTATE_INPUT_BASIC,
                                         ZCL_ATTR_MULTISTATE_INPUT_PRESENT_VALUE);
-	hal_zigbee_cmd c_long = build_onoff_cmd(cluster->endpoint, ZCL_CMD_ONOFF_OFF);
-	hal_zigbee_send_cmd_to_bindings(&c_long);
-	/*
-	hal_zigbee_send_report_attr(cluster->endpoint,
-                                ZCL_CLUSTER_MULTISTATE_INPUT_BASIC,
-                                ZCL_ATTR_MULTISTATE_INPUT_PRESENT_VALUE,
-                                ZCL_DATA_TYPE_UINT16,
-                                &cluster->multistate_state,
-                                sizeof(cluster->multistate_state));
-
-	hal_zigbee_cmd c_long = build_tuya_button_cmd(cluster->endpoint, 0x02);
-	hal_zigbee_send_cmd_to_bindings(&c_long);
-	*/
 }
 
 void synchronize_multistate_state(zigbee_switch_cluster *cluster) {
