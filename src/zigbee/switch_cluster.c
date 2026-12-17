@@ -369,14 +369,12 @@ void switch_cluster_on_button_press(zigbee_switch_cluster *cluster) {
     hal_zigbee_notify_attribute_changed(cluster->endpoint,
                                         ZCL_CLUSTER_MULTISTATE_INPUT_BASIC,
                                         ZCL_ATTR_MULTISTATE_INPUT_PRESENT_VALUE);
-	/*
 	hal_zigbee_send_report_attr(cluster->endpoint,
 										ZCL_CLUSTER_MULTISTATE_INPUT_BASIC,
 										ZCL_ATTR_MULTISTATE_INPUT_PRESENT_VALUE,
 										ZCL_DATA_TYPE_UINT16,
 										&cluster->multistate_state,
 										sizeof(cluster->multistate_state));
-	*/
 	hal_zigbee_cmd c_press = build_tuya_button_cmd(cluster->endpoint, 0x00);
 	hal_zigbee_send_cmd_to_bindings(&c_press);
 }
@@ -449,14 +447,12 @@ void switch_cluster_on_button_long_press(zigbee_switch_cluster *cluster) {
     hal_zigbee_notify_attribute_changed(cluster->endpoint,
                                         ZCL_CLUSTER_MULTISTATE_INPUT_BASIC,
                                         ZCL_ATTR_MULTISTATE_INPUT_PRESENT_VALUE);
-	/*
 	hal_zigbee_send_report_attr(cluster->endpoint,
                                 ZCL_CLUSTER_MULTISTATE_INPUT_BASIC,
                                 ZCL_ATTR_MULTISTATE_INPUT_PRESENT_VALUE,
                                 ZCL_DATA_TYPE_UINT16,
                                 &cluster->multistate_state,
                                 sizeof(cluster->multistate_state));
-	*/
 	hal_zigbee_cmd c_long = build_tuya_button_cmd(cluster->endpoint, 0x02);
 	hal_zigbee_send_cmd_to_bindings(&c_long);
 }
