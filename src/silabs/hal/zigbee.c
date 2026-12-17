@@ -300,8 +300,14 @@ hal_zigbee_status_t hal_zigbee_send_cmd_to_bindings(const hal_zigbee_cmd *cmd) {
     if (!cmd)
         return HAL_ZIGBEE_ERR_BAD_ARG;
 
-    if (sl_zigbee_af_network_state() != SL_ZIGBEE_JOINED_NETWORK)
-        return HAL_ZIGBEE_ERR_NOT_JOINED;
+    sl_zigbee_network_status_t ns = sl_zigbee_af_network_state();
+	if (ns != SL_ZIGBEE_JOINED_NETWORK &&
+		ns != SL_ZIGBEE_JOINED_NETWORK_NO_PARENT) {
+		return HAL_ZIGBEE_ERR_NOT_JOINED;
+	}
+	if (ns == SL_ZIGBEE_JOINED_NETWORK_NO_PARENT) {
+		sl_zigbee_find_and_rejoin_network(true, 0);
+	}
 
     fill_cmd(cmd);
 
@@ -326,8 +332,14 @@ hal_zigbee_status_t
 hal_zigbee_send_report_attr(uint8_t endpoint, uint16_t cluster_id,
                             uint16_t attr_id, uint8_t zcl_type_id,
                             const void *value, uint8_t value_len) {
-    if (sl_zigbee_af_network_state() != SL_ZIGBEE_JOINED_NETWORK)
-        return HAL_ZIGBEE_ERR_NOT_JOINED;
+    sl_zigbee_network_status_t ns = sl_zigbee_af_network_state();
+	if (ns != SL_ZIGBEE_JOINED_NETWORK &&
+		ns != SL_ZIGBEE_JOINED_NETWORK_NO_PARENT) {
+			return HAL_ZIGBEE_ERR_NOT_JOINED;
+	}
+	if (ns == SL_ZIGBEE_JOINED_NETWORK_NO_PARENT) {
+		sl_zigbee_find_and_rejoin_network(true, 0);
+	}
 
     uint8_t buf[2 + 1 + 8]; /* attrId(2) + type(1) + value */
     if (value_len > 8)
