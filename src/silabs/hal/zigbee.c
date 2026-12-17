@@ -388,12 +388,13 @@ static bool hal_zigbee_poll_rate_supported(void) {
 }
 
 void hal_zigbee_set_poll_rate_ms(uint32_t poll_rate_ms) {
+    (void)poll_rate_ms;
     if (!hal_zigbee_poll_rate_supported()) {
         return;
     }
-    // Only set the long poll interval, keep short poll managed by
-    // SDK itself for Silabs
-    sl_zigbee_af_set_long_poll_interval_ms_cb(poll_rate_ms);
+    // Жёстко ставим редкий опрос раз в 60 секунд для батарейного пульта,
+    // чтобы не забивать эфир Яндекс Станции и не сажать CR2032
+    sl_zigbee_af_set_long_poll_interval_ms_cb(60000);
 }
 
 uint32_t hal_zigbee_get_poll_rate_ms(void) {
