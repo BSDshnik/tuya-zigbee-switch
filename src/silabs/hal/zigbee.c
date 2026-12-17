@@ -216,7 +216,8 @@ static bool network_steering_in_progress = false;
 hal_zigbee_network_status_t hal_zigbee_get_network_status() {
     sl_zigbee_network_status_t ns = sl_zigbee_af_network_state();
 
-    if (ns == SL_ZIGBEE_JOINED_NETWORK) {
+    if (ns == SL_ZIGBEE_JOINED_NETWORK ||
+		ns == SL_ZIGBEE_JOINED_NETWORK_NO_PARENT) {
         return HAL_ZIGBEE_NETWORK_JOINED;
     } else if (ns == SL_ZIGBEE_JOINING_NETWORK || network_steering_in_progress) {
         return HAL_ZIGBEE_NETWORK_JOINING;
