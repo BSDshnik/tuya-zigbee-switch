@@ -1,12 +1,12 @@
 [
   {
-    "fileName": "tlc_switch-1.1.3-af1e7953-forced.zigbee",
+    "fileName": "tlc_switch-1.1.3-9b2ffb97-forced.zigbee",
     "fileVersion": 4294967295,
-    "fileSize": 191218,
-    "url": "https://github.com/BSDshnik/tuya-zigbee-switch/raw/ef22d5e2edfc4005d9cbefa1af86c065053e0ac6/bin/router/REMOTE_MOES_ZTB_EU2/tlc_switch-1.1.3-af1e7953-forced.zigbee",
+    "fileSize": 191074,
+    "url": "https://github.com/BSDshnik/tuya-zigbee-switch/raw/refs/heads/main/bin/router/REMOTE_MOES_ZTB_EU2/tlc_switch-1.1.3-9b2ffb97-forced.zigbee",
     "imageType": 43999,
     "manufacturerCode": 4169,
-    "sha512": "ef20b4468e0eca9d72fed0825537064efa3a66fed4dead1ad53f2960bca8acbb1edcdcd046a09a26cc5f8334491fd9bfd8185d8a45b448eb195c765bbfe210a0",
+    "sha512": "e3b45b429601580625bc316a36dd3ebdced8ba80d84460f180dfb2526e884e984eb4a73a4f215d89c747f128df940f6d5ac0cc798a3abaf3676b3aada011fb73",
     "otaHeaderString": "Custom zigbee firmware\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
     "manufacturerName": [
       "_TZ3000_ztbeu2",
